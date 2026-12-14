@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Tra Cứu | APMA K51 HCMUE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-light: #1e6cb3;
+            --bg-page: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 48px;
+        }
+
+        .hero-header {
+            background: linear-gradient(135deg, #0f172a 0%, #0f4c81 60%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 38px 20px 66px;
+            text-align: center;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+        }
+
+        .hero-header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero-header p {
+            font-size: 14.5px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: -38px auto 0;
+            padding: 0 16px;
+        }
+
+        /* Thanh tìm kiếm */
+        .search-panel {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 16px 13px 42px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+        }
+
+        .btn-refresh {
+            background: #f8fafc;
+            color: var(--primary);
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0 16px;
+            height: 48px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-refresh:hover {
+            background: #eff6ff;
+            border-color: var(--primary);
+        }
+
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 0 4px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .breadcrumb-item {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 13.5px;
+            cursor: pointer;
+            padding: 3px 7px;
+            border-radius: 7px;
+        }
+
+        .breadcrumb-item:hover {
+            background: #e0f2fe;
+        }
+
+        .breadcrumb-item.current {
+            color: var(--text-main);
+            cursor: default;
+            background: none;
+        }
+
+        .result-count {
+            font-weight: 600;
+        }
+
+        /* Lưới thẻ liên kết */
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 14px;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .link-card:hover {
+            border-color: #60a5fa;
+            box-shadow: 0 10px 24px -8px rgba(15, 76, 129, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .link-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .link-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            background: #e0f2fe;
+            color: var(--primary);
+        }
+
+        .link-icon.folder {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .link-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .link-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-main);
+            line-height: 1.4;
+            word-break: break-word;
+            margin-bottom: 3px;
+        }
+
+        .link-filename {
+            font-size: 12px;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .link-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .btn-open {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-open:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-copy.copied {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+        }
+
+        /* Trạng thái tải / rỗng / lỗi */
+        .state-box {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 46px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .state-box i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .state-box.error i {
+            color: #dc2626;
+        }
+
+        .state-box h3 {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .hero-header h1 { font-size: 21px; }
+            .link-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <div class="brand-badge">
+            <i class="fa-solid fa-compass"></i> APMA K51 - HCMUE
+        </div>
+        <h1>Cổng Tra Cứu Liên Kết</h1>
+        <p>Danh sách tự động cập nhật toàn bộ trang tra cứu trong thư mục Tìm kiếm</p>
+    </header>
+
+    <main class="container">
+        <section class="search-panel">
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Nhập tên trang hoặc từ khóa cần tra cứu (hỗ trợ không dấu)..."
+                        oninput="renderItems()"
+                    >
+                </div>
+                <button type="button" class="btn-refresh" onclick="loadFolder(currentPath, true)">
+                    <i class="fa-solid fa-rotate-right"></i> Làm mới
+                </button>
+            </div>
+        </section>
+
+        <div class="meta-bar">
+            <nav class="breadcrumb-bar" id="breadcrumbBar"></nav>
+            <div class="result-count" id="resultCount">Đang tải...</div>
+        </div>
+
+        <section class="link-grid" id="linkGrid"></section>
+    </main>
+
+    <script>
+        // ==========================================================
+        // CẤU HÌNH GITHUB REPOSITORY (ĐỔI ĐÚNG REPO CỦA BẠN)
+        // ==========================================================
+        const CONFIG = {
+            owner: "zeroihc517",      // Tên tài khoản GitHub
+            repo: "hcmuek.ontap.k51toan",      // Tên Repository chứa thư mục Tìm kiếm
+            branch: "main",           // Nhánh mặc định (main hoặc master)
+            rootFolder: "TIMKIEM",   // Tên chính xác của thư mục chứa các file HTML
+            basePrefix: "./"          // Để "./" nếu file này ở thư mục gốc; đổi thành "../" nếu đặt trong thư mục con
+        };
+
+        let currentPath = CONFIG.rootFolder;
+        let currentItems = [];
+
+        function encodePath(path) {
+            return path.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeText(str) {
+            return String(str || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d").replace(/Đ/g, "D")
+                .toLowerCase()
+                .trim();
+        }
+
+        // Bỏ đuôi .html và làm gọn tên hiển thị mặc định
+        function formatDefaultTitle(filename) {
+            return filename.replace(/\.html?$/i, "").replace(/[-_]+/g, " ").trim();
+        }
+
+        // Tự động đọc thẻ <title> bên trong từng file HTML
+        async function fetchHtmlTitle(url, fallbackTitle) {
+            try {
+                const res = await fetch(url);
+                if (!res.ok) return fallbackTitle;
+                const html = await res.text();
+                const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+                if (match && match[1].trim()) {
+                    const doc = new DOMParser().parseFromString(match[1], "text/html");
+                    return doc.documentElement.textContent.trim() || fallbackTitle;
+                }
+            } catch (_) {}
+            return fallbackTitle;
+        }
+
+        function renderBreadcrumb() {
+            const bar = document.getElementById("breadcrumbBar");
+            const parts = currentPath.split("/").filter(Boolean);
+            let html = `<i class="fa-solid fa-folder-open" style="color: var(--primary);"></i>`;
+            let acc = "";
+
+            parts.forEach((part, idx) => {
+                acc = acc ? `${acc}/${part}` : part;
+                if (idx > 0) html += `<i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>`;
+                if (idx === parts.length - 1) {
+                    html += `<span class="breadcrumb-item current">${escapeHtml(part)}</span>`;
+                } else {
+                    const safePath = acc.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                    html += `<button class="breadcrumb-item" onclick="loadFolder('${safePath}')">${escapeHtml(part)}</button>`;
+                }
+            });
+
+            bar.innerHTML = html;
+        }
+
+        async function loadFolder(path, forceRefresh = false) {
+            currentPath = path;
+            renderBreadcrumb();
+
+            const gridEl = document.getElementById("linkGrid");
+            const countEl = document.getElementById("resultCount");
+            const cacheKey = `apma_html_links_${CONFIG.owner}_${CONFIG.repo}_${path}`;
+
+            if (!forceRefresh) {
+                const cached = sessionStorage.getItem(cacheKey);
+                if (cached) {
+                    currentItems = JSON.parse(cached);
+                    renderItems();
+                    return;
+                }
+            }
+
+            countEl.textContent = "Đang tải...";
+            gridEl.innerHTML = `
+                <div class="state-box">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <h3>Đang quét danh sách trang trong "${escapeHtml(path)}"...</h3>
+                    <p>Vui lòng chờ trong giây lát.</p>
+                </div>`;
+
+            const apiUrl = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${encodePath(path)}?ref=${encodeURIComponent(CONFIG.branch)}`;
+
+            try {
+                const res = await fetch(apiUrl);
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        throw new Error(`Không tìm thấy thư mục "${path}" trong repo "${CONFIG.owner}/${CONFIG.repo}" (hoặc repo đang ở chế độ Private).`);
+                    }
+                    if (res.status === 403) {
+                        throw new Error("Đã đạt giới hạn lượt gọi GitHub API tạm thời. Vui lòng thử lại sau ít phút.");
+                    }
+                    throw new Error(`Lỗi kết nối GitHub (Mã ${res.status}).`);
+                }
+
+                const data = await res.json();
+                if (!Array.isArray(data)) {
+                    throw new Error("Đường dẫn cấu hình không phải là một thư mục.");
+                }
+
+                // Chỉ giữ lại thư mục con và các file .html / .htm
+                const filtered = data
+                    .filter(item => {
+                        if (item.name.startsWith(".")) return false;
+                        if (item.type === "dir") return true;
+                        return /\.html?$/i.test(item.name);
+                    })
+                    .sort((a, b) => {
+                        if (a.type !== b.type) return a.type === "dir" ? -1 : 1;
+                        return a.name.localeCompare(b.name, "vi", { numeric: true });
+                    });
+
+                // Khởi tạo danh sách hiển thị ngay trước khi đọc <title>
+                currentItems = filtered.map(item => ({
+                    type: item.type,
+                    name: item.name,
+                    path: item.path,
+                    url: CONFIG.basePrefix + encodePath(item.path),
+                    title: item.type === "dir" ? item.name : formatDefaultTitle(item.name)
+                }));
+
+                renderItems();
+
+                // Đọc song song thẻ <title> của từng file HTML để hiển thị tên đẹp hơn
+                await Promise.all(currentItems.map(async (item) => {
+                    if (item.type === "file") {
+                        item.title = await fetchHtmlTitle(item.url, item.title);
+                    }
+                }));
+
+                sessionStorage.setItem(cacheKey, JSON.stringify(currentItems));
+                renderItems();
+            } catch (err) {
+                countEl.textContent = "0 trang";
+                gridEl.innerHTML = `
+                    <div class="state-box error">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h3>Không thể tải danh sách</h3>
+                        <p>${escapeHtml(err.message)}</p>
+                    </div>`;
+            }
+        }
+
+        function copyPageLink(relativeUrl, btnEl) {
+            const fullUrl = new URL(relativeUrl, window.location.href).href;
+            navigator.clipboard.writeText(fullUrl).then(() => {
+                const oldHtml = btnEl.innerHTML;
+                btnEl.classList.add("copied");
+                btnEl.innerHTML = `<i class="fa-solid fa-check"></i> Đã chép`;
+                setTimeout(() => {
+                    btnEl.classList.remove("copied");
+                    btnEl.innerHTML = oldHtml;
+                }, 1600);
+            });
+        }
+
+        function renderItems() {
+            const gridEl = document.getElementById("linkGrid");
+            const countEl = document.getElementById("resultCount");
+            const kw = normalizeText(document.getElementById("searchInput").value);
+
+            const visible = currentItems.filter(item => {
+                if (!kw) return true;
+                return normalizeText(item.title).includes(kw) || normalizeText(item.name).includes(kw);
+            });
+
+            countEl.textContent = `Tìm thấy ${visible.length} / ${currentItems.length} mục`;
+
+            if (visible.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="state-box">
+                        <i class="fa-regular fa-face-meh"></i>
+                        <h3>Không tìm thấy trang phù hợp</h3>
+                        <p>Thử nhập từ khóa khác ngắn hơn.</p>
+                    </div>`;
+                return;
+            }
+
+            gridEl.innerHTML = visible.map(item => {
+                if (item.type === "dir") {
+                    const safePath = item.path.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                    return `
+                    <article class="link-card">
+                        <div class="link-card-top">
+                            <div class="link-icon folder"><i class="fa-solid fa-folder"></i></div>
+                            <div class="link-info">
+                                <div class="link-title">${escapeHtml(item.title)}</div>
+                                <div class="link-filename">Thư mục con</div>
+                            </div>
+                        </div>
+                        <div class="link-actions">
+                            <button type="button" class="btn-open" onclick="loadFolder('${safePath}')">
+                                Mở thư mục <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </article>`;
+                }
+
+                const safeUrl = item.url.replace(/'/g, "\\'");
+                return `
+                <article class="link-card">
+                    <div class="link-card-top">
+                        <div class="link-icon"><i class="fa-solid fa-globe"></i></div>
+                        <div class="link-info">
+                            <div class="link-title">${escapeHtml(item.title)}</div>
+                            <div class="link-filename">${escapeHtml(item.name)}</div>
+                        </div>
+                    </div>
+                    <div class="link-actions">
+                        <a href="${item.url}" target="_blank" rel="noopener" class="btn-open">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Truy cập
+                        </a>
+                        <button type="button" class="btn-copy" onclick="copyPageLink('${safeUrl}', this)" title="Sao chép đường dẫn">
+                            <i class="fa-regular fa-copy"></i> Link
+                        </button>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadFolder(CONFIG.rootFolder);
+        });
+    </script>
+</body>
+</html>
