@@ -3,106 +3,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Thi Trực Tuyến </title>
-    <link rel="stylesheet" href="style.css">
-    <script>
-      window.MathJax = {
-        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
-        startup: { typeset: false } 
-      };
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+    <title>Đang chuyển hướng - APMA K51 HCMUE</title>
+    <!-- Font chữ Be Vietnam Pro hiện đại, hỗ trợ tiếng Việt chuẩn -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-light: #1e6cb3;
+            --accent: #0ea5e9;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #0f4c81 55%, #1e3a8a 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            color: #1e293b;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Hiệu ứng ánh sáng nền mềm mại */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        body::before {
+            width: 350px;
+            height: 350px;
+            background: #38bdf8;
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: #3b82f6;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .redirect-card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 44px 36px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+            border-top: 5px solid var(--primary);
+            animation: cardFadeIn 0.5s ease-out;
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e0f2fe;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Vòng tròn đếm ngược SVG */
+        .countdown-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .countdown-svg {
+            transform: rotate(-90deg);
+            width: 120px;
+            height: 120px;
+        }
+
+        .countdown-circle-bg {
+            fill: none;
+            stroke: #e2e8f0;
+            stroke-width: 8;
+        }
+
+        .countdown-circle-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314; /* 2 * PI * 50 */
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .countdown-number {
+            position: absolute;
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .countdown-unit {
+            position: absolute;
+            bottom: 24px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+
+        h1 span {
+            color: #dc2626;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .url-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--primary);
+            word-break: break-all;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-access {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            border-radius: 14px;
+            box-shadow: 0 10px 20px -5px rgba(15, 76, 129, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .btn-access:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -5px rgba(15, 76, 129, 0.5);
+        }
+
+        .btn-access:active {
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
-    <div id="init-loading" class="screen active">
-        <div class="spinner"></div>
-        <h3 style="color: var(--primary-blue);">Đang tải dữ liệu ngân hàng câu hỏi...</h3>
-    </div>
 
-    <div id="login-screen" class="screen">
-        <div class="login-card">
-            <h2>ĐĂNG NHẬP LÀM BÀI THI</h2>
-            <form id="login-form">
-                <div class="input-group">
-                    <label>Họ và tên *</label>
-                    <input type="text" id="login-fullname" placeholder="Nhập họ và tên" required>
-                </div>
-                <div class="input-group">
-                    <label>Số báo danh *</label>
-                    <input type="text" id="login-sbd" placeholder="Nhập số báo danh" required>
-                </div>
-                <div class="input-group">
-                    <label>Đợt thi *</label>
-                    <select><option>Kỳ thi tốt nghiệp THPT 2026</option></select>
-                </div>
-                <button type="submit" class="btn-login">Đăng nhập</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="exam-screen" class="screen">
-        <header class="exam-header">
-            <div class="user-info">
-                <p><strong id="display-fullname">Nguyễn Văn A</strong></p>
-                <span>SBD: <span id="display-sbd">01000071</span> | Môn: TOÁN | Ngày thi: <span id="display-date">--/--/----</span></span>
-            </div>
-            <div class="status-section">
-                <div class="timer">⏰ <span id="timer">90:00</span></div>
-                <div class="connection-status">🟢 Đang kết nối</div>
-                <button class="submit-btn" onclick="confirmSubmit()">NỘP BÀI</button>
-            </div>
-        </header>
-
-        <div class="action-bar">
-            <div class="action-left">
-                <button id="btn-flag" class="btn-nav" onclick="toggleFlag()">🚩 Gắn cờ</button>
-            </div>
-            <div class="action-center">
-                <button class="btn-nav" onclick="prevQuestion()">Quay lại</button>
-                <button class="btn-nav btn-primary" onclick="nextQuestion()">Tiếp theo</button>
-            </div>
-            <div class="action-right">
-                <div class="answer-count">Số câu đã trả lời: <span id="answered-count">0/22</span></div>
-                <button class="btn-save">Lưu</button>
-                <div class="icon-tools">
-                    <button class="icon-btn" onclick="changeZoom(0.1)" title="Phóng to">➕</button>
-                    <button class="icon-btn" onclick="changeZoom(-0.1)" title="Thu nhỏ">➖</button>
-                </div>
-            </div>
+    <div class="redirect-card">
+        <div class="brand-badge">
+            <i class="fa-solid fa-graduation-cap"></i> HỆ THỐNG APMA K51 - HCMUE
         </div>
 
-        <main class="exam-container" id="main-container">
-            <section class="reading-panel" id="side-reading-panel" style="display: none;">
-                <div class="panel-header">ĐỀ BÀI</div>
-                <div class="reading-content" id="shared-reading-content"></div>
-            </section>
-
-            <section class="question-panel" id="main-question-panel">
-                <div class="panel-header" id="panel-title">PHẦN TRẢ LỜI</div>
-                <div class="content-scroll" id="questions-container">
-                    </div>
-            </section>
-        </main>
-
-        <footer class="question-nav">
-            <div class="nav-dots" id="navDots"></div>
-        </footer>
-    </div>
-
-    <div id="result-screen" class="screen">
-        <div class="result-card">
-            <h3>KẾT QUẢ THI</h3>
-            <div class="result-content">
-                <p class="success-msg">Bạn đã nộp bài thi thành công!</p>
-                <div class="result-stats">
-                    <p>Số câu đã trả lời: <span class="highlight" id="res-done">0/22</span></p>
-                    <p>Số điểm đạt được: <span class="highlight" id="res-score">0.0/10</span></p>
-                </div>
-                <button class="btn-finish" onclick="finishExam()">Hoàn thành</button>
-            </div>
+        <div class="countdown-wrapper">
+            <svg class="countdown-svg" viewBox="0 0 120 120">
+                <circle class="countdown-circle-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="countdown-circle-progress" id="progressRing" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div class="countdown-number" id="countdownNum">5</div>
+            <div class="countdown-unit">giây</div>
         </div>
+
+        <h1>
+            Bạn sẽ truy cập trang trong vòng <span id="inlineSec">5</span> giây nữa
+        </h1>
+        <p class="subtitle">
+            Hệ thống đang tự động chuyển hướng bạn đến cổng đăng nhập chính thức.
+        </p>
+
+
+
+        <a href="https://apmak51hcmue.ap.vn/login.html" class="btn-access">
+            <span>Truy cập ngay lập tức</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        (function() {
+            const targetUrl = "https://apmak51hcmue.ap.vn/login.html";
+            const totalSeconds = 5;
+            let timeLeft = totalSeconds;
+
+            const countdownNumEl = document.getElementById("countdownNum");
+            const inlineSecEl = document.getElementById("inlineSec");
+            const progressRing = document.getElementById("progressRing");
+            const circumference = 2 * Math.PI * 50; // 314.159
+
+            progressRing.style.strokeDasharray = circumference;
+            progressRing.style.strokeDashoffset = 0;
+
+            // Bắt đầu chạy hiệu ứng vòng tròn ngay khi tải trang
+            requestAnimationFrame(() => {
+                progressRing.style.strokeDashoffset = circumference / totalSeconds;
+            });
+
+            const timer = setInterval(() => {
+                timeLeft--;
+
+                if (timeLeft > 0) {
+                    countdownNumEl.textContent = timeLeft;
+                    inlineSecEl.textContent = timeLeft;
+                    const offset = circumference * ((totalSeconds - timeLeft + 1) / totalSeconds);
+                    progressRing.style.strokeDashoffset = Math.min(offset, circumference);
+                } else {
+                    clearInterval(timer);
+                    countdownNumEl.textContent = "0";
+                    inlineSecEl.textContent = "0";
+                    progressRing.style.strokeDashoffset = circumference;
+                    window.location.replace(targetUrl);
+                }
+            }, 1000);
+        })();
+    </script>
 </body>
 </html>
