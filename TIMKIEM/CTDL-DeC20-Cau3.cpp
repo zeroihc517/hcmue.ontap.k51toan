@@ -14,7 +14,6 @@ public:
         return os;
     }
 };
-// Kiểm tra ngày d1 có sớm hơn ngày d2 hay không
 bool laNgaySomHon(const Date& d1, const Date& d2) {
     if (d1.y != d2.y) return d1.y < d2.y;
     if (d1.m != d2.m) return d1.m < d2.m;
@@ -134,7 +133,6 @@ void TrungTamSuaChua::clear() {
         removeHead();
     }
 }
-// a) Thêm phiếu giữ thứ tự tăng dần theo sMaPhieu
 PhieuSuaChua* TrungTamSuaChua::ThemPhieu(PhieuSuaChua p) {
     if (pHead == NULL || p.sMaPhieu < pHead->sMaPhieu) {
         addHead(p);
@@ -147,7 +145,6 @@ PhieuSuaChua* TrungTamSuaChua::ThemPhieu(PhieuSuaChua p) {
     addAfter(pPrev, p);
     return pPrev->pNext;
 }
-// b) Liệt kê các phiếu có chi phí dự kiến lớn hơn iNguongChiPhi
 void TrungTamSuaChua::LietKeChiPhiCao(int iNguongChiPhi) {
     bool bCoPhieu = false;
     for (PhieuSuaChua* p = pHead; p != NULL; p = p->pNext) {
@@ -160,7 +157,6 @@ void TrungTamSuaChua::LietKeChiPhiCao(int iNguongChiPhi) {
         cout << "Khong co phieu nao co chi phi > " << iNguongChiPhi << "k." << endl;
     }
 }
-// c) Lấy ra và xóa n phiếu có ngày tiếp nhận sớm nhất theo thứ tự FIFO
 void TrungTamSuaChua::XuLyPhieu(int n) {
     if (n <= 0 || pHead == NULL) {
         return;
