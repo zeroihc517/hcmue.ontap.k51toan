@@ -131,7 +131,6 @@ void DSSuatChieu::Tron(DSSuatChieu& ds2) {
     if (this == &ds2 || ds2.pHead == NULL) {
         return;
     }
-
     if (pHead == NULL) {
         pHead = ds2.pHead;
         pTail = ds2.pTail;
@@ -140,13 +139,10 @@ void DSSuatChieu::Tron(DSSuatChieu& ds2) {
         ds2.iSize = 0;
         return;
     }
-
     SuatChieu* p1 = pHead;
     SuatChieu* p2 = ds2.pHead;
     SuatChieu* pNewHead = NULL;
     SuatChieu* pNewTail = NULL;
-
-    // Chọn nút đầu nhỏ hơn làm pNewHead
     if (p1->sMaSuat < p2->sMaSuat) {
         pNewHead = pNewTail = p1;
         p1 = p1->pNext;
@@ -154,8 +150,6 @@ void DSSuatChieu::Tron(DSSuatChieu& ds2) {
         pNewHead = pNewTail = p2;
         p2 = p2->pNext;
     }
-
-    // Nối lần lượt các nút còn lại theo thứ tự tăng dần
     while (p1 != NULL && p2 != NULL) {
         if (p1->sMaSuat < p2->sMaSuat) {
             pNewTail->pNext = p1;
@@ -167,8 +161,6 @@ void DSSuatChieu::Tron(DSSuatChieu& ds2) {
             p2 = p2->pNext;
         }
     }
-
-    // Nối phần còn lại và cập nhật pNewTail
     if (p1 != NULL) {
         pNewTail->pNext = p1;
         pNewTail = pTail;
@@ -176,12 +168,9 @@ void DSSuatChieu::Tron(DSSuatChieu& ds2) {
         pNewTail->pNext = p2;
         pNewTail = ds2.pTail;
     }
-
-    // Cập nhật cả hai danh sách
     pHead = pNewHead;
     pTail = pNewTail;
     iSize += ds2.iSize;
-
     ds2.pHead = ds2.pTail = NULL;
     ds2.iSize = 0;
 }
