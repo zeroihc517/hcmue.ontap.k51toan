@@ -121,7 +121,7 @@ double DSSuatChieu::TyLeLapDay(string maPhim) {
     for (SuatChieu* p=pHead; p!=NULL; p=p->pNext) {
         if (p->sMaPhim==maPhim) {
             lTongVe+=p->iSoVe;
-            lTongSucChua+p->iSucChua;
+            lTongSucChua+=p->iSucChua;
         }
     }
     if (lTongSucChua==0) return 0.0;
