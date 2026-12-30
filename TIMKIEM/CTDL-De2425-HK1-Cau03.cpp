@@ -167,50 +167,36 @@ void Kho::LocHangHoaTinhThue(int iGiatriTinhThue) {
     if (!bCoHang) cout<<"khong co hang hoa nao co gia tri > "<<iGiatriTinhThue<<endl;
 }
 bool laNgaySomHon(const Date& d1, const Date& d2) {
-    if (d1.y != d2.y) return d1.y < d2.y;
-    if (d1.m != d2.m) return d1.m < d2.m;
-    return d1.d < d2.d;
+    if (d1.y!=d2.y) return d1.y<d2.y;
+    if (d1.m != d2.m) return d1.m<d2.m;
+    return d1.d<d2.d;
 }
 HangHoa Kho::XuatKho(int n) {
     HangHoa hhCuoi;
-    if (n <= 0 || pHead == NULL) {
-        cout << "  Khong co hang hoa nao duoc xuat kho." << endl;
-        return hhCuoi;
-    }
-
-    int iDaXuat = 0;
-    while (iDaXuat < n && pHead != NULL) {
-        HangHoa* pMin = pHead;
-        HangHoa* pPrevMin = NULL;
-
-        HangHoa* pPrev = pHead;
-        HangHoa* pCurr = pHead->pNext;
+    if (n<=0 || pHead==NULL) { return hhCuoi; }
+    int iDaXuat=0;
+    while (iDaXuat<n && pHead!=NULL) {
+        HangHoa* pMin=pHead;
+        HangHoa* pPrevMin=NULL;
+        HangHoa* pPrev=pHead;
+        HangHoa* pCurr=pHead->pNext;
         while (pCurr != NULL) {
             if (laNgaySomHon(pCurr->dNgayNhap, pMin->dNgayNhap)) {
                 pMin = pCurr;
                 pPrevMin = pPrev;
             }
-            pPrev = pCurr;
-            pCurr = pCurr->pNext;
+            pPrev=pCurr;
+            pCurr=pCurr->pNext;
         }
-
-        // Lưu bản sao và ngắt liên kết pNext để tránh con trỏ treo sau khi xóa nút
-        hhCuoi = *pMin;
-        hhCuoi.pNext = NULL;
-
-        cout << (iDaXuat + 1) << ". " << hhCuoi.sTenHH
-             << " (Ma: " << hhCuoi.sMaHH
-             << ", Ngay nhap: " << hhCuoi.dNgayNhap << ")" << endl;
-
-        if (pMin == pHead) {
-            removeHead();
-        } else {
-            removeAfter(pPrevMin);
-        }
-
+        hhCuoi=*pMin;
+        hhCuoi.pNext=NULL;
+        cout<<(iDaXuat+1)<<". "<<hhCuoi.sTenHH
+            <<" (Ma: "<<hhCuoi.sMaHH
+            <<", Ngay nhap: "<<hhCuoi.dNgayNhap<<")"<<endl;
+        if (pMin == pHead) { removeHead(); } 
+        else { removeAfter(pPrevMin); }
         iDaXuat++;
     }
-
     return hhCuoi;
 }
 int main() {
