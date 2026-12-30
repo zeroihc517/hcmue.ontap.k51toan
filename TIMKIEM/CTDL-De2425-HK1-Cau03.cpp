@@ -51,6 +51,16 @@ public:
         cout<<*this<<endl;
     }
 };
+// Cach 2: Khong dung ham ban friend class va class Kho;
+// class Hang Hoa {
+//    public:
+//        string sMaHH;
+//        string sTenHH;
+//        Date dNgayNhap;
+//        int iGiatri;
+//        HangHoa* pNext;
+//        ... cac ham con lai binh thuong
+// }
 class Kho {
 private:
     HangHoa* pHead;
